@@ -1,0 +1,45 @@
+{
+  "name": "itjun-famicom",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "红白机乐园：中国战机、小雪人姐妹、冒险岛",
+  "main": "desktop/main.mjs",
+  "author": {
+    "name": "黄荣君",
+    "email": "l1091462907@gmail.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/itjun/itjun-famicom.git"
+  },
+  "scripts": {
+    "dev": "node server/index.mjs --dev",
+    "build": "vite build",
+    "preview": "node server/index.mjs",
+    "play": "node server/index.mjs",
+    "start": "npm run build && electron .",
+    "desktop:run": "electron .",
+    "test": "node --test tests/*.test.mjs",
+    "icons": "node scripts/build-icons.mjs",
+    "pack:mac": "npm run build && electron-builder --mac --publish never",
+    "pack:win": "npm run build && electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "2.1.10",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.2.1",
+    "electron": "45.2.3",
+    "electron-builder": "26.18.0",
+    "sharp": "0.35.5",
+    "vite": "8.3.5"
+  },
+  "engines": {
+    "node": ">=26.13.1 <27"
+  }
+}

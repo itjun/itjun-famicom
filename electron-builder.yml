@@ -1,0 +1,38 @@
+appId: com.itjun.famicom
+productName: 红白机乐园
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/client/**/*
+  - desktop/*.mjs
+  - desktop/preload.cjs
+  - build/icon.png
+  - package.json
+  - LICENSE
+  - THIRD_PARTY_NOTICES.md
+  - '!node_modules/**/*'
+asar: true
+npmRebuild: false
+artifactName: 'FamicomPark-${version}-${os}-${arch}.${ext}'
+mac:
+  category: public.app-category.games
+  icon: build/icon.icns
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+    - target: zip
+      arch: [arm64, x64]
+  identity: '-'
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64, arm64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: 红白机乐园
+  deleteAppDataOnUninstall: false
