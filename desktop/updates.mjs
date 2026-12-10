@@ -36,10 +36,10 @@ export async function findUpdate(fetcher, current, platform, arch) {
     const response = await fetcher(LATEST_RELEASE, { method: 'HEAD' });
     await response.body?.cancel();
     const tag = releaseTag(response.url);
-    const manifest = await (await fetcher(releaseAssetUrl(`https://github.com/${REPOSITORY}/releases/download/${tag}/garden-update.json`))).json();
+    const manifest = await (await fetcher(releaseAssetUrl(`https://github.com/${REPOSITORY}/releases/download/${tag}/famicom-update.json`))).json();
     return selectManifestUpdate(manifest, tag, current, platform, arch);
   }
-  const asset = release.assets?.find(item => item.name === 'garden-update.json');
+  const asset = release.assets?.find(item => item.name === 'famicom-update.json');
   if (!asset) throw new Error('正式版本尚未提供更新清单');
   const manifest = await (await fetcher(releaseAssetUrl(asset.browser_download_url))).json();
   return selectUpdate(manifest, release, current, platform, arch);
